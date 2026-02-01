@@ -4,20 +4,19 @@ plugins {
 
 repositories {
     mavenCentral()
-    maven("https://mvn.siredvin.site/minecraft") {
-        name = "SirEdvin's Minecraft repository"
+    maven("https://maven.vanutp.dev/main") {
         content {
-            includeGroup("cc.tweaked")
-            includeGroup("dan200.computercraft")
-            includeGroup("org.squiddev")
-            includeGroup("fuzs.forgeconfigapiport")
             includeGroup("site.siredvin")
+            includeGroupByRegex("site.siredvin.*")
         }
     }
-    maven("https://mvn.siredvin.site/snapshots") {
-        name = "SirEdvin's Minecraft repository"
+    maven("https://raw.githubusercontent.com/Fuzss/modresources/main/maven/") {
         content {
-            includeGroup("site.siredvin")
+            includeGroup("fuzs.forgeconfigapiport")
+        }
+    }
+    maven("https://maven.squiddev.cc") {
+        content {
             includeGroup("cc.tweaked")
         }
     }

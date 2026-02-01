@@ -24,14 +24,14 @@ class PublishingShakingExtension(private val targetProject: Project) {
             repositories {
                 val isUnstable = projectVersion.get().split("-").size > 1
                 if (isUnstable) {
-                    maven("https://mvn.siredvin.site/snapshots") {
-                        name = "SirEdvin"
-                        credentials(PasswordCredentials::class)
-                    }
+                    throw NotImplementedError()
                 } else {
-                    maven("https://mvn.siredvin.site/minecraft") {
-                        name = "SirEdvin"
-                        credentials(PasswordCredentials::class)
+                    maven("https://maven.vanutp.dev/main") {
+                        name = "vanutp"
+                        credentials {
+                            username = System.getenv("REGISTRY_USERNAME")
+                            password = System.getenv("REGISTRY_TOKEN")
+                        }
                     }
                 }
             }

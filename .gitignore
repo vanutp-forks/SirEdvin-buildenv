@@ -36,3 +36,5 @@ run/
 Peripheralium-1.19
 
 **/logs/
+
+.envrc

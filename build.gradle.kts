@@ -1,8 +1,5 @@
 //import com.diffplug.gradle.spotless.FormatExtension
 //import com.diffplug.spotless.LineEnding
-import java.nio.charset.StandardCharsets
-import java.nio.file.Paths
-import kotlin.io.path.Path
 
 plugins {
     `java-gradle-plugin`
@@ -27,17 +24,27 @@ java.toolchain.languageVersion.set(JavaLanguageVersion.of(17))
 repositories {
     mavenCentral()
     gradlePluginPortal()
-
-    maven("https://mvn.siredvin.site/minecraft") {
-        name = "SirEdvin's Minecraft repository"
+    maven("https://maven.fabricmc.net/") {
         content {
-            includeGroup("net.minecraftforge")
-            includeGroup("net.minecraftforge.gradle")
+            includeGroup("net.fabricmc")
+        }
+    }
+    maven("https://maven.parchmentmc.org/") {
+        content {
             includeGroup("org.parchmentmc")
             includeGroup("org.parchmentmc.feather")
             includeGroup("org.parchmentmc.data")
+        }
+    }
+    maven("https://maven.minecraftforge.net/releases") {
+        content {
+            includeGroup("net.minecraftforge")
+            includeGroup("net.minecraftforge.gradle")
+        }
+    }
+    maven("https://repo.spongepowered.org/repository/maven-public") {
+        content {
             includeGroup("org.spongepowered")
-            includeGroup("net.fabricmc")
         }
     }
 }
@@ -101,9 +108,12 @@ tasks.publish {
 
 publishing {
     repositories {
-        maven("https://mvn.siredvin.site/minecraft") {
-            name = "SirEdvin"
-            credentials(PasswordCredentials::class)
+        maven("https://maven.vanutp.dev/main") {
+            name = "vanutp"
+            credentials {
+                username = System.getenv("REGISTRY_USERNAME")
+                password = System.getenv("REGISTRY_TOKEN")
+            }
         }
     }
 }
